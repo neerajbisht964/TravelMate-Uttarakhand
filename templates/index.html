@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f2b"><meta name="description" content="Explore Uttarakhand with real destination photographs, local Kumaoni and Garhwali culture, nearby attractions and practical trip budgets.">
+  <title>Uttarakhand — Devbhoomi Awaits | TravelMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://commons.wikimedia.org">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="hero" id="home">
+  <nav class="nav wrap">
+    <a class="brand" href="#home"><span class="brand-mark">♢</span><span>UTTARAKHAND<small>Devbhoomi Awaits</small></span></a>
+    <div class="navlinks" id="navLinks"><a class="active" href="#home">Home</a><a href="#destinations">Destinations</a><a href="#itineraries">Itineraries</a><a href="#culture">Experiences</a><a href="#planner">Stay & Plan</a><a href="#guide">Travel Guide</a><a href="#about">About</a></div>
+    <button class="search-toggle" id="searchToggle" type="button" aria-label="Open destination search">⌕</button>
+    <a class="nav-cta" href="#planner">Plan Your Trip</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </nav>
+  <form id="searchForm" class="search-panel wrap" data-panel="searchPanel" hidden data-panel="searchPanel">
+    <input id="siteSearch" type="search" placeholder="Search Nainital, Auli, temples, trekking..." aria-label="Search destinations">
+    <button class="btn primary" type="submit">Search destinations</button>
+  </form>
+  <div class="hero-copy wrap">
+    <p class="eyebrow">EXPLORE THE SOUL OF</p><h1>UTTARAKHAND</h1>
+    <p class="scriptline">Mountains · Culture · Peace</p>
+    <p class="hero-desc">From serene lakes to snow-clad peaks, ancient temples to vibrant local culture — discover the real Uttarakhand.</p>
+    <div class="hero-actions"><a class="btn primary" href="#destinations">Explore Destinations <span>→</span></a><a class="btn outline" href="#itineraries">View Itineraries</a></div>
+  </div>
+  <div class="hero-tags wrap">
+    <div><b>♧</b><span><strong>Majestic Mountains</strong><small>Nanda Devi · Trishul · Panchachuli</small></span></div>
+    <div><b>ॐ</b><span><strong>Spiritual Getaways</strong><small>Temples & Char Dham</small></span></div>
+    <div><b>≋</b><span><strong>Lakes & Nature</strong><small>Nainital · Bhimtal · Sattal</small></span></div>
+    <div><b>✿</b><span><strong>Local Culture</strong><small>Pahadi food · Folk music · Handicrafts</small></span></div>
+    <div><b>⌁</b><span><strong>Adventure</strong><small>Trekking · Camping · Rafting</small></span></div>
+  </div>
+</header>
+<main class="wrap main-content">
+  <section id="destinations" class="section">
+    <div class="section-head"><div><h2>Popular Destinations</h2><p>Discover the most beautiful places in Uttarakhand</p></div><a href="#results" class="text-link">View All Destinations&nbsp; →</a></div>
+    <div id="featured" class="destination-grid"></div>
+  </section>
+  <section class="lower-layout">
+    <div class="itinerary-column">
+      <section id="itineraries" class="section">
+        <div class="section-head"><div><h2>Suggested Itineraries</h2><p>Handpicked travel plans for an unforgettable experience</p></div><a href="#itineraries" class="text-link">View All Itineraries&nbsp; →</a></div>
+        <div id="itineraryGrid" class="itinerary-grid"></div>
+      </section>
+    </div>
+    <aside id="culture" class="why-panel">
+      <h2>Why Visit Uttarakhand?</h2>
+      <ul><li><span>♧</span>Breathtaking Himalayan Views</li><li><span>♧</span>Rich Culture & Traditions</li><li><span>♧</span>Peaceful & Serene Environment</li><li><span>♧</span>Delicious Pahadi Cuisine</li><li><span>♧</span>Adventure Activities</li><li><span>♧</span>Warm & Friendly Locals</li></ul>
+      <p>Come for the mountains. Stay for the warmth of Devbhoomi.</p>
+    </aside>
+  </section>
+  <section id="planner" class="section planner-section">
+    <div class="section-head"><div><p class="kicker">YOUR TRIP, YOUR WAY</p><h2>Build your Uttarakhand escape</h2><p>Choose a real trip budget in rupees — not vague low, medium or high labels.</p></div></div>
+    <div class="planner panel"><form id="prefForm"><label>Destination type<select id="category"><option value="">Any experience</option></select></label><label>Trip budget per person<select id="budget"><option value="">Any budget</option></select></label><label>Travel season<select id="season"><option value="">Any season</option></select></label><fieldset><legend>What would you love to do?</legend><div id="activities" class="chips"></div></fieldset><div class="actions"><button class="btn primary" type="submit">Find my destinations →</button><button type="reset" class="btn pale">Clear filters</button></div></form><aside class="budget-note"><strong>Typical trip budget</strong><span>₹5,000–₹10,000</span><small>Indicative 2 days / 1 night per person: basic stay, meals, local transfers and sightseeing. Final cost depends on season, starting city and travel style.</small></aside></div>
+    <aside id="historyBox" hidden class="history"><h3>Recent searches</h3><ul id="history"></ul><button class="btn pale" id="undo">Restore older search</button></aside>
+  </section>
+  <section id="resultsSection" class="section results-section" aria-live="polite"><div class="section-head"><div><p class="kicker">MATCHED TO YOUR PREFERENCES</p><h2 id="resultsTitle">Explore the hills</h2><p id="status" class="status"></p></div></div><div id="results" class="destination-grid"></div></section>
+  <section id="guide" class="section route-section"><div><p class="kicker">TAKE THE SCENIC WAY</p><h2>Plan a road route</h2><p>Find a connected route between destinations using the project road network.</p></div><form id="routeForm" class="routeform"><label>From<select id="src"></select></label><label>To<select id="dst"></select></label><button class="btn primary" type="submit">Find route →</button></form><div id="routeOut" class="routeout" aria-live="polite"></div></section>
+  <section id="about" class="credits"><strong>Photo credits & licences:</strong> Location-specific photographs are served from Wikimedia Commons. Credits/licences: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_Naini_Lake_India.jpg" target="_blank" rel="noopener">Nainital Lake</a> · <a href="https://commons.wikimedia.org/wiki/File:Himalayas_From_Ranikhet.jpg" target="_blank" rel="noopener">Ranikhet</a> · <a href="https://commons.wikimedia.org/wiki/File:Nanda_Devi_view_from_Almora.jpg" target="_blank" rel="noopener">Almora</a> · <a href="https://commons.wikimedia.org/wiki/File:Auli_hill_station.jpg" target="_blank" rel="noopener">Auli</a> · <a href="https://commons.wikimedia.org/wiki/File:A_panoramic_view_of_Mussoorie,_Uttarakhand.jpg" target="_blank" rel="noopener">Mussoorie</a> · <a href="https://commons.wikimedia.org/wiki/File:A_Bengal_Tiger_spotted_in_Jim_Corbett_National_Park,_Uttarakhand,_India.jpg" target="_blank" rel="noopener">Corbett</a> · <a href="https://commons.wikimedia.org/wiki/File:Trisul,_Nanda_Devi_and_Himalayan_range_from_Kausani,_Uttarakhand.jpg" target="_blank" rel="noopener">Kausani hero</a> · <a href="https://commons.wikimedia.org/wiki/File:A_Village_near_Almora,_Utttarakhand,_India.jpg" target="_blank" rel="noopener">Almora village</a> · <a href="https://commons.wikimedia.org/wiki/File:Kumaoni_people_of_uttarakhand.jpg" target="_blank" rel="noopener">Kumaoni attire</a>. <a href="https://commons.wikimedia.org/wiki/Category:Uttarakhand" target="_blank" rel="noopener">More Uttarakhand photos ↗</a></section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">♢</span><span>UTTARAKHAND<small>Devbhoomi Awaits</small></span></a><p>Made for the love of the mountains. · Budgets are indicative estimates, not live quotations.</p></div></footer>
+<dialog id="modal"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div id="modalBody"></div></dialog>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
