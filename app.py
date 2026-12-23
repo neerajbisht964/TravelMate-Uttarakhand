@@ -83,7 +83,9 @@ def weather():
     try:
         with urlopen("https://api.open-meteo.com/v1/forecast?" + query, timeout=5) as response:
             data = json.loads(response.read().decode("utf-8"))
-        current = data.get("current", {})
+        current = data.get("current")
+        if not isinstance(current, dict) or current.get("temperature_2m") is None:
+            return jsonify({"error": "Weather provider returned incomplete current conditions."}), 503
         return jsonify({"place": place, "current": current, "source": "Open-Meteo", "note": "Live conditions; mountain weather can change quickly. Check local advisories before travel."})
     except Exception:
         return jsonify({"error": "Live weather could not be reached right now. Please try again later."}), 503
