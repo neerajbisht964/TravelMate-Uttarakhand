@@ -35,6 +35,7 @@ class Recommender:
       row['cost_per_day']=int(row['cost_per_day']);row['rating']=float(row['rating']);row['altitude_m']=int(row['altitude_m']);self.places.append(row)
     self.by_id={p['id']:p for p in self.places};self.by_category={}
     for p in self.places:self.by_category.setdefault(p['category'],[]).append(p)
+    self.activities={a for p in self.places for a in p['activities']}
     self.sorted_names=sorted((p['name'].lower(),p['id']) for p in self.places);self.name_keys=[n for n,_ in self.sorted_names]
     self.graph={p['id']:[] for p in self.places}
     for r in pd.read_csv(roads_csv).to_dict('records'):
@@ -42,7 +43,7 @@ class Recommender:
       if a in self.graph and b in self.graph:self.graph[a].append((b,km));self.graph[b].append((a,km))
     self.recent=deque(maxlen=8);self.undo_stack=[]
  def meta(self):
-    return {'categories':sorted(self.by_category),'activities':sorted({a for p in self.places for a in p['activities']}),'seasons':['Spring','Summer','Monsoon','Autumn','Winter'],'budgets':list(BUDGET_BANDS),'places':[{'id':p['id'],'name':p['name']} for p in merge_sort(self.places,lambda p:p['name'])]}
+    return {'categories':sorted(self.by_category),'activities':sorted(self.activities),'seasons':['Spring','Summer','Monsoon','Autumn','Winter'],'budgets':list(BUDGET_BANDS),'places':[{'id':p['id'],'name':p['name']} for p in merge_sort(self.places,lambda p:p['name'])]}
  def search(self,q=''):
     q=q.strip().lower()
     if not q:return merge_sort(self.places,lambda p:p['rating'],True)
@@ -54,8 +55,12 @@ class Recommender:
  def recommend(self,prefs):
     if not isinstance(prefs, dict):return [],'Preferences must be an object.'
     if any(not isinstance(prefs.get(k,''),str) for k in ('category','budget','season')):return [],'Invalid preference values.'
-    category=prefs.get('category') or '';budget=prefs.get('budget') or '';season=prefs.get('season') or '';acts=prefs.get('activities') or []
-    if not isinstance(acts,list) or any(not isinstance(a,str) for a in acts) or (budget and budget not in BUDGET_BANDS):return [],'Invalid preferences. Please choose a valid trip budget.'
+    category=prefs.get('category') or '';budget=prefs.get('budget') or '';season=prefs.get('season') or ''
+    acts = prefs.get('activities', [])
+    if not isinstance(acts, list) or any(not isinstance(a, str) or a not in self.activities for a in acts):
+        return [], 'Please choose activities from the available options.'
+    if budget and budget not in BUDGET_BANDS:
+        return [], 'Please choose a valid trip budget.'
     if category and category not in self.by_category:return [],'Unknown destination type selected.'
     if season and season not in self.meta()['seasons']:return [],'Unknown season selected.'
     lo,hi=BUDGET_BANDS.get(budget,(0,10**9));scored=[]
